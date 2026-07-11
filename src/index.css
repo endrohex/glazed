@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Candy Color Palette */
+  --strawberry: #ff6b8b;
+  --cotton-candy: #74c0fc;
+  --mint: #8ce99a;
+  --lemon: #ffe066;
+  --bubblegum: #ff8787;
+  --lavender: #d0bfff;
+  --peach: #ffd8a8;
+  --pistachio: #c0eb75;
+  --vanilla: #fff9db;
+  --chocolate: #4d382b;
+  --caramel: #d99b52;
+  --marshmallow: #fff5f5;
+
+  /* Theme Defaults (Light Candy Mode) */
+  --bg-gradient: linear-gradient(135deg, #fff5f5 0%, #fff9db 50%, #e8f7ff 100%);
+  --text-primary: #4d382b;
+  --text-secondary: #8c7160;
+  --card-bg: rgba(255, 255, 255, 0.45);
+  --card-border: rgba(255, 255, 255, 0.4);
+  --card-shadow: 0 16px 32px -8px rgba(217, 155, 82, 0.15);
+  
+  --font-heading: 'Fredoka', cursive, sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  /* Smooth scroll settings */
+  scroll-behavior: auto;
+}
+
+[data-theme='dark'] {
+  --bg-gradient: linear-gradient(135deg, #1b1318 0%, #151821 50%, #101518 100%);
+  --text-primary: #fff5f5;
+  --text-secondary: #ffd8a8;
+  --card-bg: rgba(26, 21, 24, 0.6);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 245, 245, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--strawberry), var(--lavender));
+  border-radius: 6px;
+  border: 3px solid rgba(255, 245, 245, 0.8);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--bubblegum), var(--cotton-candy));
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Glassmorphism Helper */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  border-radius: 24px;
+}
+
+/* Typography Styles with Responsive Fluid Scaling */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2rem, 5.5vw + 0.5rem, 3.6rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3.5vw + 0.5rem, 2.4rem);
+}
+
+h3 {
+  font-size: clamp(1.2rem, 2.2vw + 0.5rem, 1.7rem);
+}
+
+h4 {
+  font-size: clamp(1.05rem, 1.2vw + 0.5rem, 1.2rem);
+}
+
+p {
+  font-size: clamp(0.85rem, 0.6vw + 0.75rem, 1.02rem);
+  line-height: 1.6;
+}
+
+/* Safe Area Insets for Modern Mobile Screens */
+body {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+@media (max-width: 480px) {
+  .builder-preview-col {
+    max-width: 100%;
+    min-height: 300px;
+    padding: 10px;
+  }
+  #builder-section {
+    padding: 85px 12px 30px 12px !important;
+  }
+}
+
+/* Lenis CSS */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Hide Default Cursor on devices that support hover */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a, button, [role='button'], input, select, textarea {
+    cursor: none;
+  }
+}
+
+/* ─── ShinyText sweep keyframe (ReactBits) ─────────────────── */
+@keyframes shinySwipe {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* ─── Interactive micro-animations ─────────────────────────── */
+.interactive {
+  transition: transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.interactive:active { transform: scale(0.95); }
+
+/* ─── Scroll line bob animation ─────────────────────────────── */
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(0.85); }
+  50%       { opacity: 1;   transform: scaleY(1.1);  }
+}
+.scroll-line-anim { animation: scrollPulse 1.9s ease-in-out infinite; }
+
+/* ─── Button hover enhancements ─────────────────────────────── */
+.checkout-btn:hover {
+  box-shadow: 0 18px 36px -8px rgba(255,107,139,0.55) !important;
+  transform: translateY(-2px) scale(1.04) !important;
+}
+.cta-btn:hover {
+  box-shadow: 0 16px 30px -6px rgba(255,107,139,0.45) !important;
+  transform: translateY(-2px) scale(1.03) !important;
+}
+.hero-cta-btn:hover {
+  box-shadow: 0 18px 32px -6px rgba(116,192,252,0.5) !important;
+  transform: translateY(-3px) scale(1.05) !important;
+}
+
+/* ─── Responsive nav hide on mobile ─────────────────────────── */
+@media (max-width: 768px) {
+  .nav-menu { display: none; }
+}
+
+/* ─── 2D Ice Cream Builder Layout ───────────────────────────── */
+.builder-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.builder-preview-col {
+  flex: 1;
+  max-width: 460px;
+  min-height: 480px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  border-radius: 28px;
+  padding: 40px;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.builder-controls-col {
+  flex: 1;
+  max-width: 520px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .builder-layout {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .builder-preview-col {
+    max-width: 380px;
+    min-height: 380px;
+    padding: 20px;
+  }
+}
+
+/* ─── Dark mode glass adjustment ────────────────────────────── */
+[data-theme='dark'] .glass {
+  background: rgba(26,21,24,0.55);
+  border-color: rgba(255,255,255,0.1);
+}
+
